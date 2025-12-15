@@ -1,0 +1,102 @@
+﻿@model SIMS.Models.StudentCreateViewModel
+
+@{
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+    ViewData["title"] = "Add new Students page";
+    ViewData["breadcrumb"] = "Students";
+    ViewData["breadcrumb_item"] = "Add a new students";
+}
+
+<h2>Add Student</h2>
+
+<!-- Validation summary (top of the form) -->
+<partial name="_ValidationScriptsPartial" />
+<form asp-action="Add" method="post" novalidate>
+    <div class="form-group">
+        <label asp-for="FullName"></label>
+        <input asp-for="FullName" class="form-control" />
+        <span asp-validation-for="FullName" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Email"></label>
+        <input asp-for="Email" type="email" class="form-control" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Major"></label>
+        <input asp-for="Major" class="form-control" />
+        <span asp-validation-for="Major" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Gender"></label>
+        <input asp-for="Gender" class="form-control" />
+        <span asp-validation-for="Gender" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Dob"></label>
+        <input asp-for="Dob" type="date" class="form-control" />
+        <span asp-validation-for="Dob" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Class"></label>
+
+        @if (ViewBag.Classes != null && ((IEnumerable<SelectListItem>)ViewBag.Classes).Any())
+        {
+            <select asp-for="Class" asp-items="(IEnumerable<SelectListItem>)ViewBag.Classes" class="form-control">
+                <option value="">-- Select class --</option>
+            </select>
+        }
+        else
+        {
+            <input asp-for="Class" class="form-control" />
+            <small class="text-muted">No existing classes found — enter class name manually.</small>
+        }
+
+        <span asp-validation-for="Class" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="GPA"></label>
+        <input asp-for="GPA" type="number" step="0.01" class="form-control" />
+        <span asp-validation-for="GPA" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="AcademicStanding"></label>
+        <input asp-for="AcademicStanding" class="form-control" />
+        <span asp-validation-for="AcademicStanding" class="text-danger"></span>
+    </div>
+
+    <hr />
+
+    <h4>Login Info</h4>
+
+    <div class="form-group">
+        <label asp-for="Username"></label>
+        <input asp-for="Username" class="form-control" />
+        <span asp-validation-for="Username" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Password"></label>
+        <input asp-for="Password" type="password" class="form-control" />
+        <span asp-validation-for="Password" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-3">Add Student</button>
+</form>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success mt-3">@TempData["SuccessMessage"]</div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger mt-3">@TempData["ErrorMessage"]</div>
+}

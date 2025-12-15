@@ -1,0 +1,92 @@
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@using System.Security.Claims
+@{
+}
+<div id="layoutSidenav_nav">
+    <nav class="sb-sidenav accordion sb-sidenav-dark" id="sidenavAccordion">
+
+        <div class="sb-sidenav-menu">
+            <div class="nav">
+
+                <div class="sb-sidenav-menu-heading">Overview</div>
+                <a class="nav-link" href="@Url.Action("Index", "Dashboard")">
+                    <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
+                    Dashboard
+                </a>
+
+                <div class="sb-sidenav-menu-heading">Managements</div>
+
+                <!-- COURSES -->
+                <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseCourses">
+                    <div class="sb-nav-link-icon"><i class="fas fa-columns"></i></div>
+                    Courses
+                    <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+                </a>
+                <div class="collapse" id="collapseCourses" data-bs-parent="#sidenavAccordion">
+                    <nav class="sb-sidenav-menu-nested nav">
+                        <a class="nav-link" href="@Url.Action("Add", "Courses")">Add New Course</a>
+                        <a class="nav-link" href="@Url.Action("Index", "Courses")">List Courses</a>
+                    </nav>
+                </div>
+
+                <!-- STUDENTS -->
+                <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseStudents">
+                    <div class="sb-nav-link-icon"><i class="fas fa-book-open"></i></div>
+                    Students
+                    <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+                </a>
+                <div class="collapse" id="collapseStudents" data-bs-parent="#sidenavAccordion">
+                    <nav class="sb-sidenav-menu-nested nav">
+                        <a class="nav-link" href="@Url.Action("Add", "Students")">Add New Student</a>
+                        <a class="nav-link" href="@Url.Action("Index", "Students")">List Students</a>
+                        <a class="nav-link" href="@Url.Action("Info", "Students")">Info Students</a>
+                    </nav>
+                </div>
+
+                <!-- FACULTY -->
+                <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseFaculty">
+                    <div class="sb-nav-link-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                    Faculty
+                    <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+                </a>
+                <div class="collapse" id="collapseFaculty" data-bs-parent="#sidenavAccordion">
+                    <nav class="sb-sidenav-menu-nested nav">
+                        <a class="nav-link" href="@Url.Action("Add", "Faculty")">Add New Faculty</a>
+                        <a class="nav-link" href="@Url.Action("Index", "Faculty")">List Faculty</a>
+                        <a class="nav-link" href="@Url.Action("AssignedCourses", "Faculty")">Assigned Courses</a>
+                    </nav>
+                </div>
+
+                <!-- SCHEDULE -->
+                <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseSchedule">
+                    <div class="sb-nav-link-icon"><i class="fas fa-clock"></i></div>
+                    Schedules
+                    <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+                </a>
+                <div class="collapse" id="collapseSchedule" data-bs-parent="#sidenavAccordion">
+                    <nav class="sb-sidenav-menu-nested nav">
+                        <a class="nav-link" href="@Url.Action("Add", "Schedules")">Add New Schedule</a>
+                        <a class="nav-link" href="@Url.Action("Index", "Schedules")">List Schedules</a>
+                    </nav>
+                </div>
+
+                <div class="sb-sidenav-menu-heading">Settings</div>
+                <a class="nav-link" href="#">
+                    <div class="sb-nav-link-icon"><i class="fas fa-users"></i></div>
+                    Users
+                </a>
+                <a class="nav-link" href="#">
+                    <div class="sb-nav-link-icon"><i class="fas fa-user-shield"></i></div>
+                    Role: @(User.Identity.IsAuthenticated? User.FindFirst(ClaimTypes.Role)?.Value : "Role")
+                </a>
+            </div>
+        </div>
+
+        <div class="sb-sidenav-footer">
+            <div class="small">Logged in as:</div>
+            @(User.Identity.IsAuthenticated? User.Identity.Name : "Guest")
+        </div>
+    </nav>
+</div>
